@@ -1,6 +1,29 @@
 <?php
+require_once __DIR__ . '/../src/validaciones.php';
+
 $conexion = null;
 $codigoSalida = 0;
+
+$casosCantidad = [
+    [10, true],
+    [0, true],
+    [-5, false],
+    ['abc', false],
+];
+
+echo "--- Validación de Cantidad ---" . PHP_EOL;
+foreach ($casosCantidad as [$entrada, $esperado]) {
+    $obtenido = validarCantidadProducto($entrada);
+    $etiqueta = is_string($entrada) ? '"' . $entrada . '"' : (string) $entrada;
+
+    if ($obtenido === $esperado) {
+        echo "$etiqueta: pasó" . PHP_EOL;
+    } else {
+        echo "$etiqueta: falló" . PHP_EOL;
+        $codigoSalida = 1;
+    }
+}
+
 try {
     require __DIR__ . '/conexion_pruebas.php';
     echo "Conectado: Se conectó a la base inventarioPruebas." . PHP_EOL;
@@ -18,7 +41,7 @@ try {
     $id = $conexion->lastInsertId();
     echo "Correcto: inserción realizada. ID: $id" . PHP_EOL;
     
-    
+     
     $consulta = $conexion->prepare(
     'SELECT nombre, cantidad
      FROM productos
