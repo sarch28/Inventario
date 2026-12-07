@@ -8,7 +8,7 @@ $consulta = $conexion->query(
         nombre,
         cantidad,
         fecharegistro
-    FROM productos
+    FROM `producto-sara`
     ORDER BY id asc'
 );
 

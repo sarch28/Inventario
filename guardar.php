@@ -27,7 +27,7 @@ if (!validarCantidadProducto($cantidad)) {
 }
 
 $sentencia = $conexion->prepare(
-    'INSERT INTO productos (nombre, cantidad)
+    'INSERT INTO `producto-sara` (nombre, cantidad)
      VALUES (:nombre, :cantidad)'
 );
 
